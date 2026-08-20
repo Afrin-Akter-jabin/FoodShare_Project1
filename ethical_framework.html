@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Ethical & Technical Compliance Mapping - FoodShare</title>
+<style>body{font-family:Arial,sans-serif;margin:35px;color:#222}h1{font-size:24px}table{width:100%;border-collapse:collapse;margin-top:25px}th,td{border:1px solid #555;padding:12px;text-align:left;vertical-align:top}th{background:#f0f0f0}.small{color:#555}</style>
+</head><body>
+<h1>Ethical & Technical Compliance Mapping Form</h1>
+<p><strong>Framework:</strong> ☑ WCAG 2.x &nbsp; ☑ OWASP Top 10 (2021)</p>
+<p><strong>Project Title:</strong> FoodShare - Food Inventory & Community Sharing System</p>
+<p><strong>Student(s):</strong> ______________________________</p>
+<table>
+<tr><th>Guideline ID</th><th>Guideline Description</th><th>Applicability Status</th><th>Evidence / Implementation Example</th></tr>
+<tr><td>WCAG 1.4.3</td><td>Text contrast should be sufficient for readability.</td><td>Addressed</td><td>The interface uses dark text on light backgrounds and light text on dark navigation/hero sections. The design was kept readable on desktop and mobile sizes.</td></tr>
+<tr><td>WCAG 2.1.1</td><td>Functionality should be operable using a keyboard.</td><td>Partially Addressed</td><td>Standard HTML form controls, buttons and links are used, so browser keyboard focus works. A custom keyboard shortcut system was not added.</td></tr>
+<tr><td>WCAG 1.2.1</td><td>Audio-only and video-only content should have alternatives.</td><td>Not Applicable</td><td>The application does not depend on audio or video content. Information is provided as text and standard UI elements.</td></tr>
+<tr><td>OWASP A01</td><td>Broken Access Control</td><td>Addressed</td><td>Login-protected pages use sessions. Inventory records are queried with the logged-in user ID, preventing users from editing/deleting another user's food.</td></tr>
+<tr><td>OWASP A02</td><td>Cryptographic Failures</td><td>Addressed</td><td>Passwords are stored using PHP password_hash() and checked with password_verify(). Plain-text passwords are not stored.</td></tr>
+<tr><td>OWASP A03</td><td>Injection</td><td>Addressed</td><td>Database operations use PDO prepared statements instead of directly concatenating user input into SQL queries.</td></tr>
+<tr><td>OWASP A05</td><td>Security Misconfiguration</td><td>Partially Addressed</td><td>The project avoids displaying raw database errors to normal users and uses a controlled database connection message. Production deployment would additionally use HTTPS and server hardening.</td></tr>
+<tr><td>OWASP A07</td><td>Identification and Authentication Failures</td><td>Addressed</td><td>Session authentication, password hashing and session_regenerate_id() after login are implemented.</td></tr>
+<tr><td>OWASP A08</td><td>Software and Data Integrity Failures</td><td>Addressed</td><td>State-changing forms use CSRF tokens and server-side validation.</td></tr>
+<tr><td>OWASP A10</td><td>Server-Side Request Forgery</td><td>Not Applicable</td><td>The application does not fetch arbitrary remote resources based on user-provided URLs.</td></tr>
+</table>
+<p class="small">This mapping describes the implemented lab-project controls. A production system would require additional security testing, HTTPS, backups, monitoring and privacy review.</p>
+</body></html>
